@@ -51,11 +51,94 @@
       background-size: 100% 100%, 100% 100%, 28px 28px;
     }
 
-    /* Integrasi estetis Logo Faroby 3D sebagai watermark di tengah Hero Section */
+    /* Logo Wajib Satuan 04091 sebagai watermark di tengah Hero Section */
     .hero-logo-watermark {
       -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
       mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
       filter: drop-shadow(0 0 36px rgba(192, 132, 252, 0.45)) contrast(1.06) saturate(1.12);
+    }
+
+    /* Kolase foto kegiatan di sekeliling logo Wajib Satuan pada Hero */
+    .hero-photo-wall {
+      position: absolute;
+      inset: 84px 0 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-photo-card {
+      position: absolute;
+      width: clamp(180px, 15vw, 238px);
+      aspect-ratio: 4 / 5;
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 213, 255, 0.72);
+      border-radius: 1.35rem;
+      background: linear-gradient(145deg, rgba(233, 213, 255, 0.88), rgba(192, 132, 252, 0.45));
+      box-shadow: 0 22px 58px rgba(15, 4, 40, 0.48), 0 0 24px rgba(192, 132, 252, 0.16);
+      opacity: 0.42;
+      will-change: transform;
+    }
+    .hero-photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.05rem;
+      filter: saturate(0.82) contrast(1.04);
+    }
+    .hero-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 1.05rem;
+      background: linear-gradient(155deg, rgba(46, 16, 101, 0.02) 18%, rgba(46, 16, 101, 0.34) 100%);
+    }
+    .hero-photo-card--one {
+      top: 22px;
+      left: clamp(24px, 4.5vw, 78px);
+      transform: rotate(-8deg);
+    }
+    .hero-photo-card--two {
+      top: 42px;
+      right: clamp(24px, 4.5vw, 78px);
+      transform: rotate(8deg);
+    }
+    .hero-photo-card--three {
+      top: 390px;
+      left: clamp(38px, 7vw, 118px);
+      width: clamp(165px, 13.5vw, 215px);
+      transform: rotate(6deg);
+    }
+    .hero-photo-card--four {
+      top: 370px;
+      right: clamp(38px, 7vw, 118px);
+      width: clamp(165px, 13.5vw, 215px);
+      transform: rotate(-6deg);
+    }
+    @media (max-width: 1279px) {
+      .hero-photo-card {
+        width: clamp(112px, 14vw, 168px);
+        opacity: 0.23;
+        border-radius: 1rem;
+      }
+      .hero-photo-card--one { top: 56px; left: -18px; }
+      .hero-photo-card--two { top: 72px; right: -18px; }
+      .hero-photo-card--three,
+      .hero-photo-card--four { display: none; }
+    }
+    @media (max-width: 639px) {
+      .hero-photo-wall { inset: 76px 0 0; }
+      .hero-photo-card {
+        width: 94px;
+        padding: 3px;
+        opacity: 0.16;
+        border-radius: 0.8rem;
+      }
+      .hero-photo-card img { border-radius: 0.62rem; }
+      .hero-photo-card::after { inset: 3px; border-radius: 0.62rem; }
+      .hero-photo-card--one { top: 42px; left: -28px; transform: rotate(-10deg); }
+      .hero-photo-card--two { top: 54px; right: -28px; transform: rotate(10deg); }
     }
 
     /* Animasi muncul halus untuk kartu ucapan baru */
@@ -83,7 +166,7 @@
         <!-- Logo & Identitas Racana Al-Faraby -->
         <a href="#beranda" class="flex items-center gap-3.5 group">
           <div class="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-lg shadow-purple-950/60 ring-2 ring-royal-lilac/50 group-hover:scale-105 transition-transform overflow-hidden">
-            <img src="logo-racana-alfaraby.jpg" alt="Logo Racana Al-Faraby 04091" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
+            <img src="logo-wajib-satuan.jpg" alt="Logo Wajib Satuan Racana Al-Faraby 04091" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
           </div>
           <div>
             <span class="block font-serif font-bold text-royal-soft text-base sm:text-lg leading-tight tracking-wide">DIES NATALIS RACANA</span>
@@ -128,32 +211,48 @@
 
   <!-- ==================== 2. HERO SECTION DENGAN BACKGROUND LOGO AL-FARABY ==================== -->
   <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 royal-pattern text-white overflow-hidden">
-    <!-- Background Utama: Watermark Logo Racana Al-Faraby 3D di Tengah Hero -->
+    <!-- Background Utama: Watermark Logo Wajib Satuan Racana Al-Faraby 3D di Tengah Hero -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden z-0">
       <!-- Aura Cahaya Ungu Muda di Belakang Logo -->
       <div class="absolute w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] lg:w-[680px] lg:h-[680px] rounded-full bg-royal-lilac/20 blur-3xl"></div>
       <!-- Gambar Logo dengan Radial Mask agar Menyatu Halus -->
       <img 
-        src="logo-racana-alfaraby.jpg" 
-        alt="Background Logo Racana Al-Faraby UNIDA Ponorogo" 
+        src="logo-wajib-satuan.jpg" 
+        alt="Watermark Logo Wajib Satuan Racana Al-Faraby UNIDA Ponorogo" 
         onerror="this.style.display='none'"
-        class="hero-logo-watermark w-[340px] sm:w-[500px] lg:w-[620px] max-w-none object-contain opacity-30 sm:opacity-35 select-none transform -translate-y-4 sm:translate-y-0"
+        class="hero-logo-watermark w-[220px] sm:w-[280px] lg:w-[340px] max-w-none object-contain opacity-30 sm:opacity-35 select-none transform -translate-y-4 sm:translate-y-0"
       >
       <!-- Lapisan Gradient Gelap Tipis agar Teks Tetap Kontras & Tajam -->
       <div class="absolute inset-0 bg-gradient-to-b from-royal-deep/65 via-royal-deep/45 to-royal-deep/85"></div>
     </div>
 
+    <!-- Foto kegiatan Racana mengelilingi logo resmi; gambar dibuat dekoratif agar teks tetap terbaca. -->
+    <div class="hero-photo-wall" aria-hidden="true">
+      <figure class="hero-photo-card hero-photo-card--one">
+        <img src="assets/foto-kegiatan-1.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--two">
+        <img src="assets/foto-kegiatan-2.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--three">
+        <img src="assets/foto-kegiatan-3.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--four">
+        <img src="assets/foto-kegiatan-4.jpg" alt="">
+      </figure>
+    </div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-4xl mx-auto text-center">
-        <!-- Logo Resmi Racana Al-Faraby 04091 -->
+        <!-- Logo Wajib Satuan Racana Al-Faraby 04091 -->
         <div class="flex justify-center mb-7">
           <div class="rounded-[2rem] bg-gradient-to-br from-royal-goldBright via-white to-royal-lilac p-[3px] shadow-2xl shadow-purple-950/50 ring-1 ring-white/40">
             <div class="rounded-[1.85rem] bg-white p-2.5">
               <img
-                src="logo-racana-alfaraby.jpg"
-                alt="Logo resmi Racana Al-Faraby 04091 UNIDA Ponorogo"
-                width="602"
-                height="523"
+                src="logo-wajib-satuan.jpg"
+                alt="Logo Wajib Satuan Racana Al-Faraby 04091 UNIDA Ponorogo"
+                width="74"
+                height="71"
                 fetchpriority="high"
                 class="w-32 h-32 sm:w-40 sm:h-40 object-contain rounded-[1.4rem]"
               >
@@ -183,30 +282,6 @@
         <p class="text-purple-100/90 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-sm">
           Suatu kehormatan bagi keluarga besar <strong class="text-white">Gugus Depan 04091 Racana Al-Faraby</strong> menyambut kehadiran Kakak-Kakak Purna Racana, Delegasi Racana Sahabat, Jajaran Kwartir, serta Pimpinan & Pembina Universitas Darussalam Gontor.
         </p>
-
-        <!-- Countdown Timer Menuju Hari Acara -->
-        <div class="max-w-xl mx-auto mb-9">
-          <span class="block text-[11px] uppercase tracking-widest text-royal-lilac font-semibold mb-2.5">Hitung Mundur Menuju Malam Puncak</span>
-          <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
-            <div class="bg-royal-dark/75 backdrop-blur-md border border-royal-lilac/30 rounded-2xl py-3 px-2 shadow-lg">
-              <span id="cd-days" class="block font-heading font-extrabold text-2xl sm:text-3xl text-white">00</span>
-              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-royal-lilac">Hari</span>
-            </div>
-            <div class="bg-royal-dark/75 backdrop-blur-md border border-royal-lilac/30 rounded-2xl py-3 px-2 shadow-lg">
-              <span id="cd-hours" class="block font-heading font-extrabold text-2xl sm:text-3xl text-white">00</span>
-              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-royal-lilac">Jam</span>
-            </div>
-            <div class="bg-royal-dark/75 backdrop-blur-md border border-royal-lilac/30 rounded-2xl py-3 px-2 shadow-lg">
-              <span id="cd-minutes" class="block font-heading font-extrabold text-2xl sm:text-3xl text-white">00</span>
-              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-royal-lilac">Menit</span>
-            </div>
-            <div class="bg-royal-dark/75 backdrop-blur-md border border-royal-lilac/30 rounded-2xl py-3 px-2 shadow-lg">
-              <span id="cd-seconds" class="block font-heading font-extrabold text-2xl sm:text-3xl text-royal-goldBright">00</span>
-              <span class="text-[10px] sm:text-xs uppercase tracking-wider text-royal-lilac">Detik</span>
-            </div>
-          </div>
-        </div>
-
         <!-- Info Tanggal, Waktu & Lokasi -->
         <div class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10 text-left">
           <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
@@ -215,7 +290,7 @@
             </div>
             <div>
               <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Hari & Tanggal</span>
-              <span class="font-heading font-bold text-sm text-white">Sabtu, 19 Desember 2026</span>
+              <span class="font-heading font-bold text-sm text-white">Sabtu, 8 Januari 2027</span>
             </div>
           </div>
 
@@ -235,7 +310,7 @@
             </div>
             <div>
               <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Tempat Acara</span>
-              <span class="font-heading font-bold text-sm text-white">Hall Utama UNIDA Gontor, Ponorogo</span>
+              <span class="font-heading font-bold text-sm text-white">Balai Desa Purwosari, Ponorogo</span>
             </div>
           </div>
         </div>
@@ -246,9 +321,9 @@
             <i class="fa-solid fa-signature text-royal-goldBright"></i>
             <span>Konfirmasi Kehadiran & Buku Tamu</span>
           </a>
-          <a href="#ucapan-wall" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-royal-dark/70 hover:bg-royal-dark/90 backdrop-blur-md border border-royal-lilac/40 text-white font-heading font-semibold px-7 py-4 rounded-xl transition-all">
-            <i class="fa-regular fa-comments text-royal-lilac"></i>
-            <span>Lihat Dinding Ucapan (<span id="hero-wish-count">4</span>)</span>
+          <a href="https://maps.app.goo.gl/dwrnPK9XNrLvpC1QA?g_st=aw" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royal-dark/70 hover:bg-royal-dark/90 backdrop-blur-md border border-royal-lilac/40 text-white font-heading font-semibold px-7 py-4 rounded-xl transition-all">
+            <i class="fa-solid fa-map-location-dot text-royal-goldBright text-lg"></i>
+            <span>Ke Tempat Acara</span>
           </a>
         </div>
       </div>
@@ -483,7 +558,7 @@
             <!-- Top Header Pass dengan Emblem Logo Al-Faraby -->
             <div class="bg-gradient-to-r from-royal-primary via-royal-vivid to-purple-600 px-6 py-3.5 flex items-center justify-between text-white">
               <div class="flex items-center gap-2.5">
-                <img src="logo-racana-alfaraby.webp" alt="Emblem Al-Faraby" onerror="this.style.display='none'" class="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shadow">
+                <img src="logo-wajib-satuan.webp" alt="Logo Wajib Satuan Al-Faraby" onerror="this.style.display='none'" class="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shadow">
                 <div>
                   <span class="block font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase leading-none">DIES NATALIS AL-FARABY</span>
                   <span class="block text-[10px] text-purple-100 tracking-widest">GUDEP 04091 • UNIDA PONOROGO</span>
@@ -565,6 +640,12 @@
               <span>Lihat Ucapan Anda di Dinding</span>
             </a>
           </div>
+
+          <div class="text-center mt-5">
+            <button type="button" onclick="resetGuestbookForm()" class="text-xs text-slate-500 hover:text-royal-primary underline">
+              Registrasikan tamu undangan lainnya
+            </button>
+          </div>
         </div>
 
       </div>
@@ -606,7 +687,7 @@
         <div class="md:col-span-6">
           <div class="flex items-center gap-3.5 mb-4">
             <div class="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center ring-2 ring-royal-lilac/40 overflow-hidden shrink-0">
-              <img src="logo-racana-alfaraby.jpg" alt="Logo Racana Al-Faraby" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
+              <img src="logo-wajib-satuan.webp" alt="Logo Wajib Satuan Racana Al-Faraby" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
             </div>
             <div>
               <span class="block font-serif font-bold text-white text-lg">Racana Al-Faraby 04091</span>
@@ -627,18 +708,18 @@
           <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
             <div class="bg-white/5 border border-royal-lilac/20 rounded-xl p-4 flex items-center justify-between">
               <div>
-                <span class="block font-bold text-white">Kak Muhamad Rifal M</span>
+                <span class="block font-bold text-white">Kak Muhammad Farhan</span>
                 <span class="text-xs text-royal-lilac">LO Purna Racana & Pembina</span>
               </div>
-              <a href="https://call.whatsapp.com/video/qCazboHj1vh14mcb2nQwBZ" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
                 <i class="fa-brands fa-whatsapp"></i> Hubungi
               </a>
             </div>
 
             <div class="bg-white/5 border border-royal-lilac/20 rounded-xl p-4 flex items-center justify-between">
               <div>
-                <span class="block font-bold text-white">Kak Dzulfikar Plenger</span>
-                <span class="text-xs text-royal-lilac">LO Delegasi Racana</span>
+                <span class="block font-bold text-white">Kak Nabila Zahra</span>
+                <span class="text-xs text-royal-lilac">LO Delegasi Racana & Kwartir</span>
               </div>
               <a href="https://wa.me/6289876543210" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
                 <i class="fa-brands fa-whatsapp"></i> Hubungi
@@ -746,9 +827,2045 @@
       const grid = document.getElementById('wishes-grid');
       const totalBadge = document.getElementById('total-wishes-badge');
       const heroCount = document.getElementById('hero-wish-count');
-
+      
       totalBadge.textContent = initialWishes.length;
-      heroCount.textContent = initialWishes.length;
+      if (heroCount) heroCount.textContent = initialWishes.length;
+
+      const filtered = activeFilter === 'all'
+        ? initialWishes
+        : initialWishes.filter(item => item.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-purple-200">
+            <p class="text-slate-500 text-sm">Belum ada ucapan pada kategori ini. Jadilah yang pertama mengirimkan ucapan!</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        // Warna badge kategori bernuansa ungu royal & lavender
+        let badgeStyle = 'bg-royal-lavender text-royal-primary border-royal-lilac/60';
+        if (item.category.includes('Purna')) badgeStyle = 'bg-royal-deep text-royal-soft border-royal-deep';
+        if (item.category.includes('Pejabat')) badgeStyle = 'bg-royal-primary text-white border-royal-primary';
+
+        return `
+          <div class="animate-wish bg-white rounded-2xl p-6 sm:p-7 border border-purple-200/80 shadow-sm hover:shadow-md hover:shadow-purple-200/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${badgeStyle}">
+                  ${escapeHTML(item.category)}
+                </span>
+                <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                  <i class="fa-regular fa-clock"></i> ${escapeHTML(item.time)}
+                </span>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic mb-6">
+                “${escapeHTML(item.wish)}”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-purple-100 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-royal-lavender border border-royal-lilac text-royal-deep font-serif font-bold flex items-center justify-center shrink-0">
+                  ${escapeHTML(item.name.charAt(0).toUpperCase())}
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-royal-deep">${escapeHTML(item.name)}</h4>
+                  <p class="text-xs text-slate-500">${escapeHTML(item.origin)}</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-royal-primary bg-royal-lavender px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-check"></i> ${escapeHTML(item.status.split(' ')[0])}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterWishes(category, btnEl) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all';
+      });
+      btnEl.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal-deep text-white transition-all';
+      renderWishes();
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+
+    // Render awal saat halaman dibuka
+    renderWishes();
+
+    // 4. Form Buku Tamu Submit & Generate E-Pass
+    const guestForm = document.getElementById('guestbook-form');
+    const epassResult = document.getElementById('epass-result');
+    let latestEPassText = '';
+
+    guestForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+
+      const requiredIds = ['guest-name', 'guest-origin', 'guest-category', 'guest-wa', 'guest-wish'];
+      requiredIds.forEach(id => {
+        const el = document.getElementById(id);
+        const err = el.parentElement.querySelector('.error-msg');
+        let valid = el.value.trim() !== '';
+
+        if (id === 'guest-wa' && valid) {
+          valid = el.value.replace(/\D/g, '').length >= 9;
+        }
+
+        if (!valid) {
+          isValid = false;
+          el.classList.add('border-red-500', 'bg-red-50/40');
+          if (err) err.classList.remove('hidden');
+        } else {
+          el.classList.remove('border-red-500', 'bg-red-50/40');
+          if (err) err.classList.add('hidden');
+        }
+      });
+
+      if (!isValid) return;
+
+      const nameVal = document.getElementById('guest-name').value.trim();
+      const originVal = document.getElementById('guest-origin').value.trim();
+      const categoryVal = document.getElementById('guest-category').value;
+      const statusVal = document.getElementById('guest-status').value;
+      const wishVal = document.getElementById('guest-wish').value.trim();
+
+      // Penentuan Kode E-Pass & Nomor Meja/Kursi otomatis berdasarkan Kategori Tamu
+      const randomNum = Math.floor(100 + Math.random() * 899);
+      const seatNum = Math.floor(1 + Math.random() * 24);
+      const passCode = `ALF-2026-${randomNum}`;
+
+      let seatAssignment = `AREA REGULER C • KURSI C-${seatNum}`;
+      if (categoryVal.includes('Pejabat')) {
+        seatAssignment = `MEJA VIP UTAMA • KURSI V-${Math.ceil(seatNum / 2)}`;
+      } else if (categoryVal.includes('Purna')) {
+        seatAssignment = `MEJA ALUMNI A • KURSI A-${seatNum}`;
+      } else if (categoryVal.includes('Delegasi')) {
+        seatAssignment = `MEJA SAHABAT B • KURSI B-${seatNum}`;
+      }
+
+      if (statusVal.includes('Berhalangan')) {
+        seatAssignment = 'PARTISIPASI DOA (NON-FISIK)';
+      }
+
+      // Isi data ke Kartu E-Pass
+      document.getElementById('pass-code').textContent = passCode;
+      document.getElementById('pass-name').textContent = nameVal;
+      document.getElementById('pass-origin').textContent = originVal;
+      document.getElementById('pass-category').textContent = categoryVal;
+      document.getElementById('pass-status').textContent = statusVal;
+      document.getElementById('pass-seat').textContent = seatAssignment;
+
+      latestEPassText =
+`E-PASS DIES NATALIS RACANA AL-FARABY 04091
+Kampus    : UNIDA Gontor, Ponorogo
+Kode Pass : ${passCode}
+Nama      : ${nameVal}
+Asal      : ${originVal}
+Kategori  : ${categoryVal}
+Status    : ${statusVal}
+Kursi/Meja: ${seatAssignment}`;
+
+      // Tambahkan ucapan langsung ke Dinding Ucapan (Live)
+      initialWishes.unshift({
+        name: nameVal,
+        origin: originVal,
+        category: categoryVal,
+        status: statusVal,
+        wish: wishVal,
+        time: "Baru saja"
+      });
+      renderWishes();
+
+      // Tampilkan E-Pass
+      guestForm.classList.add('hidden');
+      epassResult.classList.remove('hidden');
+      epassResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Salin Detail E-Pass
+    function copyEPass() {
+      const temp = document.createElement('textarea');
+      temp.value = latestEPassText;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      } catch (e) {
+        console.error(e);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Reset Form untuk Tamu Berikutnya
+    function resetGuestbookForm() {
+      guestForm.reset();
+      epassResult.classList.add('hidden');
+      guestForm.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Tamu & RSVP — Dies Natalis Racana Al-Faraby 04091 UNIDA Ponorogo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            royal: {
+              deep: '#2E1065',      // Ungu Gelap Pekat
+              dark: '#3B0764',      // Ungu Royal Tua
+              primary: '#7E22CE',   // Ungu Royal Utama
+              vivid: '#9333EA',     // Ungu Cerah
+              lilac: '#C084FC',     // Ungu Muda Pastel
+              soft: '#E9D5FF',      // Ungu Muda Lembut
+              lavender: '#F3E8FF',  // Lavender Lembut (Card/Section)
+              mist: '#FAF5FF',      // Latar Utama Lavender Muda
+              gold: '#D97706',      // Aksen Emas Hangat
+              goldBright: '#F59E0B',// Aksen Emas Terang
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Pola latar belakang mewah bernuansa perpaduan ungu royal & lavender */
+    .royal-pattern {
+      background-color: #2E1065;
+      background-image: 
+        radial-gradient(circle at 18% 22%, rgba(192, 132, 252, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(126, 34, 206, 0.35) 0%, transparent 50%),
+        radial-gradient(rgba(233, 213, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* Logo Wajib Satuan 04091 sebagai watermark di tengah Hero Section */
+    .hero-logo-watermark {
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
+      filter: drop-shadow(0 0 36px rgba(192, 132, 252, 0.45)) contrast(1.06) saturate(1.12);
+    }
+
+    /* Kolase foto kegiatan di sekeliling logo Wajib Satuan pada Hero */
+    .hero-photo-wall {
+      position: absolute;
+      inset: 84px 0 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-photo-card {
+      position: absolute;
+      width: clamp(180px, 15vw, 238px);
+      aspect-ratio: 4 / 5;
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 213, 255, 0.72);
+      border-radius: 1.35rem;
+      background: linear-gradient(145deg, rgba(233, 213, 255, 0.88), rgba(192, 132, 252, 0.45));
+      box-shadow: 0 22px 58px rgba(15, 4, 40, 0.48), 0 0 24px rgba(192, 132, 252, 0.16);
+      opacity: 0.42;
+      will-change: transform;
+    }
+    .hero-photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.05rem;
+      filter: saturate(0.82) contrast(1.04);
+    }
+    .hero-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 1.05rem;
+      background: linear-gradient(155deg, rgba(46, 16, 101, 0.02) 18%, rgba(46, 16, 101, 0.34) 100%);
+    }
+    .hero-photo-card--one {
+      top: 22px;
+      left: clamp(24px, 4.5vw, 78px);
+      transform: rotate(-8deg);
+    }
+    .hero-photo-card--two {
+      top: 42px;
+      right: clamp(24px, 4.5vw, 78px);
+      transform: rotate(8deg);
+    }
+    .hero-photo-card--three {
+      top: 390px;
+      left: clamp(38px, 7vw, 118px);
+      width: clamp(165px, 13.5vw, 215px);
+      transform: rotate(6deg);
+    }
+    .hero-photo-card--four {
+      top: 370px;
+      right: clamp(38px, 7vw, 118px);
+      width: clamp(165px, 13.5vw, 215px);
+      transform: rotate(-6deg);
+    }
+    @media (max-width: 1279px) {
+      .hero-photo-card {
+        width: clamp(112px, 14vw, 168px);
+        opacity: 0.23;
+        border-radius: 1rem;
+      }
+      .hero-photo-card--one { top: 56px; left: -18px; }
+      .hero-photo-card--two { top: 72px; right: -18px; }
+      .hero-photo-card--three,
+      .hero-photo-card--four { display: none; }
+    }
+    @media (max-width: 639px) {
+      .hero-photo-wall { inset: 76px 0 0; }
+      .hero-photo-card {
+        width: 94px;
+        padding: 3px;
+        opacity: 0.16;
+        border-radius: 0.8rem;
+      }
+      .hero-photo-card img { border-radius: 0.62rem; }
+      .hero-photo-card::after { inset: 3px; border-radius: 0.62rem; }
+      .hero-photo-card--one { top: 42px; left: -28px; transform: rotate(-10deg); }
+      .hero-photo-card--two { top: 54px; right: -28px; transform: rotate(10deg); }
+    }
+
+    /* Animasi muncul halus untuk kartu ucapan baru */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-wish {
+      animation: fadeSlideUp 0.5s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-royal-mist text-slate-800 font-sans antialiased selection:bg-royal-primary selection:text-white">
+
+  <!-- ==================== 1. NAVBAR ELEGAN ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-royal-deep/95 backdrop-blur-md border-b border-royal-lilac/25 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo & Identitas Racana Al-Faraby -->
+        <a href="#beranda" class="flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-lg shadow-purple-950/60 ring-2 ring-royal-lilac/50 group-hover:scale-105 transition-transform overflow-hidden">
+            <img src="logo-wajib-satuan.jpg" alt="Logo Wajib Satuan Racana Al-Faraby 04091" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-royal-soft text-base sm:text-lg leading-tight tracking-wide">DIES NATALIS RACANA</span>
+            <span class="block text-[11px] sm:text-xs font-medium text-royal-lilac tracking-wider uppercase">Al-Faraby 04091 • UNIDA Ponorogo</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-purple-100">
+          <a href="#beranda" class="hover:text-royal-goldBright transition-colors">Beranda</a>
+          <a href="#kategori" class="hover:text-royal-goldBright transition-colors">Tamu Undangan</a>
+          <a href="#rundown" class="hover:text-royal-goldBright transition-colors">Susunan Acara</a>
+          <a href="#ucapan-wall" class="hover:text-royal-goldBright transition-colors">Dinding Ucapan</a>
+        </nav>
+
+        <!-- Tombol Aksi & Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#buku-tamu" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-royal-vivid to-royal-primary hover:from-purple-500 hover:to-purple-600 text-white font-heading font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md shadow-purple-950/40 border border-royal-lilac/30 transition-all">
+            <i class="fa-solid fa-book-open-reader text-royal-goldBright"></i>
+            <span>Isi Buku Tamu</span>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-royal-lilac hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-royal-dark border-b border-royal-lilac/20 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+      <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Beranda</a>
+      <a href="#kategori" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Kategori Tamu Undangan</a>
+      <a href="#rundown" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Susunan Acara</a>
+      <a href="#ucapan-wall" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Dinding Ucapan & Doa</a>
+      <div class="pt-2">
+        <a href="#buku-tamu" class="mobile-link block w-full text-center bg-gradient-to-r from-royal-vivid to-royal-primary text-white font-heading font-extrabold py-3.5 rounded-xl shadow border border-royal-lilac/30">
+          Isi Buku Tamu & RSVP
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION DENGAN BACKGROUND LOGO AL-FARABY ==================== -->
+  <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 royal-pattern text-white overflow-hidden">
+    <!-- Background Utama: Watermark Logo Wajib Satuan Racana Al-Faraby 3D di Tengah Hero -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden z-0">
+      <!-- Aura Cahaya Ungu Muda di Belakang Logo -->
+      <div class="absolute w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] lg:w-[680px] lg:h-[680px] rounded-full bg-royal-lilac/20 blur-3xl"></div>
+      <!-- Gambar Logo dengan Radial Mask agar Menyatu Halus -->
+      <img 
+        src="logo-wajib-satuan.jpg" 
+        alt="Watermark Logo Wajib Satuan Racana Al-Faraby UNIDA Ponorogo" 
+        onerror="this.style.display='none'"
+        class="hero-logo-watermark w-[220px] sm:w-[280px] lg:w-[340px] max-w-none object-contain opacity-30 sm:opacity-35 select-none transform -translate-y-4 sm:translate-y-0"
+      >
+      <!-- Lapisan Gradient Gelap Tipis agar Teks Tetap Kontras & Tajam -->
+      <div class="absolute inset-0 bg-gradient-to-b from-royal-deep/65 via-royal-deep/45 to-royal-deep/85"></div>
+    </div>
+
+    <!-- Foto kegiatan Racana mengelilingi logo resmi; gambar dibuat dekoratif agar teks tetap terbaca. -->
+    <div class="hero-photo-wall" aria-hidden="true">
+      <figure class="hero-photo-card hero-photo-card--one">
+        <img src="assets/foto-kegiatan-1.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--two">
+        <img src="assets/foto-kegiatan-2.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--three">
+        <img src="assets/foto-kegiatan-3.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--four">
+        <img src="assets/foto-kegiatan-4.jpg" alt="">
+      </figure>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Logo Wajib Satuan Racana Al-Faraby 04091 -->
+        <div class="flex justify-center mb-7">
+          <div class="rounded-[2rem] bg-gradient-to-br from-royal-goldBright via-white to-royal-lilac p-[3px] shadow-2xl shadow-purple-950/50 ring-1 ring-white/40">
+            <div class="rounded-[1.85rem] bg-white p-2.5">
+              <img
+                src="logo-wajib-satuan.jpg"
+                alt="Logo Wajib Satuan Racana Al-Faraby 04091 UNIDA Ponorogo"
+                width="74"
+                height="71"
+                fetchpriority="high"
+                class="w-32 h-32 sm:w-40 sm:h-40 object-contain rounded-[1.4rem]"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Lencana Resmi -->
+        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/40 text-royal-soft text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 shadow-lg">
+          <i class="fa-solid fa-sparkles text-royal-goldBright"></i>
+          <span>Portal Penerimaan Tamu & RSVP Resmi • Gudep 04091</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <p class="font-serif italic text-royal-lilac text-lg sm:text-2xl mb-2 drop-shadow">Selamat Datang di Puncak Perayaan</p>
+        <h1 class="font-serif font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight text-white mb-4 drop-shadow-md">
+          Dies Natalis <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-soft via-royal-lilac to-royal-goldBright">Racana Al-Faraby</span><br>
+          <span class="text-2xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-purple-100">UNIDA Gontor • Ponorogo</span>
+        </h1>
+
+        <!-- Moto Racana dari Logo -->
+        <p class="font-serif italic text-royal-goldBright text-base sm:text-xl font-semibold tracking-wide mb-5 drop-shadow">
+          “Meniti Jalan Menapak Bumi Menggapai Ridho Lillah”
+        </p>
+
+        <!-- Deskripsi Sambutan -->
+        <p class="text-purple-100/90 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-sm">
+          Suatu kehormatan bagi keluarga besar <strong class="text-white">Gugus Depan 04091 Racana Al-Faraby</strong> menyambut kehadiran Kakak-Kakak Purna Racana, Delegasi Racana Sahabat, Jajaran Kwartir, serta Pimpinan & Pembina Universitas Darussalam Gontor.
+        </p>
+        <!-- Info Tanggal, Waktu & Lokasi -->
+        <div class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10 text-left">
+          <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-royal-primary/40 text-royal-soft flex items-center justify-center shrink-0 text-lg border border-royal-lilac/30">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Hari & Tanggal</span>
+              <span class="font-heading font-bold text-sm text-white">Sabtu, 8 Januari 2027</span>
+            </div>
+          </div>
+
+          <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-royal-primary/40 text-royal-soft flex items-center justify-center shrink-0 text-lg border border-royal-lilac/30">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Waktu & Dresscode</span>
+              <span class="font-heading font-bold text-sm text-white">19.30 WIB • Seragam Pramuka / Batik</span>
+            </div>
+          </div>
+
+          <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-royal-primary/40 text-royal-soft flex items-center justify-center shrink-0 text-lg border border-royal-lilac/30">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Tempat Acara</span>
+              <span class="font-heading font-bold text-sm text-white">Balai Desa Purwosari, Ponorogo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Cepat (CTA) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#buku-tamu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-royal-vivid via-royal-primary to-purple-800 hover:from-purple-500 hover:to-purple-700 text-white font-heading font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-purple-950/60 border border-royal-lilac/40 transition-all transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-signature text-royal-goldBright"></i>
+            <span>Konfirmasi Kehadiran & Buku Tamu</span>
+          </a>
+          <a href="https://maps.app.goo.gl/dwrnPK9XNrLvpC1QA?g_st=aw" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royal-dark/70 hover:bg-royal-dark/90 backdrop-blur-md border border-royal-lilac/40 text-white font-heading font-semibold px-7 py-4 rounded-xl transition-all">
+            <i class="fa-solid fa-map-location-dot text-royal-goldBright text-lg"></i>
+            <span>Ke Tempat Acara</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. KATEGORI TAMU UNDANGAN ==================== -->
+  <section id="kategori" class="py-20 bg-royal-mist border-b border-purple-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-royal-lavender border border-royal-lilac/50 text-royal-primary font-bold text-xs uppercase tracking-widest mb-3">Penyambutan Kehormatan</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-royal-deep mb-3">Kategori Tamu Undangan</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Panitia Penerimaan Tamu Racana Al-Faraby 04091 telah menyiapkan alur penyambutan dan area duduk khusus sesuai kategori kehadiran Kakak.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Kategori 1: Purna Racana -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja Penerima A • Area Alumni</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">Purna Racana Al-Faraby</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Kakak-kakak Dewan Racana terdahulu dan alumni lintas angkatan Racana Al-Faraby 04091 yang telah meletakkan pondasi pengabdian.
+          </p>
+        </div>
+
+        <!-- Kategori 2: Delegasi Racana & Kwartir -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-handshake-angle"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja Penerima B • Area Sahabat</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">Delegasi Racana & Kwartir</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Perwakilan Racana perguruan tinggi sahabat se-Nusantara, DKC Ponorogo, DKD Jawa Timur, serta jajaran Kwartir Cabang & Daerah.
+          </p>
+        </div>
+
+        <!-- Kategori 3: Pejabat Kampus & Pembina -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-landmark"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja VIP Utama • Baris Depan</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">Pimpinan UNIDA & Pembina</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Majelis Pembimbing Gugus Depan (Mabigus), Rektorat Universitas Darussalam Gontor, Pembina Racana, dan Sesepuh Adat 04091.
+          </p>
+        </div>
+
+        <!-- Kategori 4: Tamu Umum & ORMAWA -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja Penerima C • Area Reguler</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">DEMA, UKM & Tamu Umum</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Perwakilan Dewan Mahasiswa (DEMA), UKM sahabat UNIDA Gontor, mitra pengabdian Ponorogo, serta rekan mahasiswa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SUSUNAN ACARA (RUNDOWN) ==================== -->
+  <section id="rundown" class="py-20 bg-white border-b border-purple-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-royal-lavender border border-royal-lilac/50 text-royal-primary font-bold text-xs uppercase tracking-widest mb-3">Agenda Puncak</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-royal-deep mb-3">Susunan Acara Dies Natalis</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Sabtu, 19 Desember 2026 • Hall Utama Universitas Darussalam Gontor, Ponorogo</p>
+      </div>
+
+      <!-- Timeline Vertical Elegan -->
+      <div class="relative border-l-2 border-royal-lilac ml-4 sm:ml-6 space-y-8">
+        <!-- Item 1 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-primary ring-4 ring-royal-lavender"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">19.30 – 20.00 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Penyambutan Tamu & Registrasi Ulang</h3>
+              <p class="text-sm text-slate-600 mt-1">Scan E-Pass Digital di Meja Penerima Tamu Al-Faraby, sesi foto <em>Photobooth</em>, serta suguhan selamat datang.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Lobby Hall Utama</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-deep ring-4 ring-purple-200"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">20.00 – 20.45 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Upacara Adat Racana Al-Faraby & Pembukaan</h3>
+              <p class="text-sm text-slate-600 mt-1">Prosesi Adat 04091, pembacaan Sandi Racana Al-Faraby, menyanyikan Indonesia Raya & Hymne Satya Darma Pramuka, serta sambutan Mabigus.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Panggung Utama</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-deep ring-4 ring-purple-200"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">20.45 – 21.30 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Prosesi Potong Tumpeng & Kaleidoskop Bakti</h3>
+              <p class="text-sm text-slate-600 mt-1">Pemutaran dokumenter jejak pengabdian Racana Al-Faraby UNIDA Ponorogo, pemotongan tumpeng oleh Pembina & Purna Racana, serta penganugerahan anggota teladan.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Panggung Utama</span>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-primary ring-4 ring-royal-lavender"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">21.30 – 22.30 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Malam Keakraban, Ramah Tamah & Pentas Seni</h3>
+              <p class="text-sm text-slate-600 mt-1">Ramah tamah bersama, <em>sharing session</em> Purna Racana Al-Faraby, penampilan seni budaya Ponorogo & akustik, serta sesi foto bersama seluruh delegasi.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Aula Ramah Tamah</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FORM BUKU TAMU DIGITAL & E-PASS ==================== -->
+  <section id="buku-tamu" class="py-20 lg:py-28 royal-pattern relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center text-white mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/10 border border-royal-lilac/40 text-royal-soft font-bold text-xs uppercase tracking-widest mb-3">Registrasi Kehadiran</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl mb-3">Buku Tamu Digital & RSVP</h2>
+        <p class="text-purple-100/90 text-sm sm:text-base max-w-2xl mx-auto">
+          Silakan isi buku tamu untuk mendapatkan <strong class="text-royal-goldBright">E-Pass Digital & Nomor Kursi/Meja</strong> sekaligus mengirimkan doa terbaik bagi Racana Al-Faraby 04091.
+        </p>
+      </div>
+
+      <!-- Card Container -->
+      <div class="bg-white rounded-3xl shadow-2xl shadow-purple-950/60 p-6 sm:p-10 lg:p-12 border border-royal-lilac/40">
+        
+        <!-- FORM BUKU TAMU -->
+        <form id="guestbook-form" class="space-y-6" novalidate>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <!-- Nama Lengkap & Gelar -->
+            <div>
+              <label for="guest-name" class="block text-sm font-bold text-royal-deep mb-2">Nama Lengkap / Nama Adat <span class="text-red-500">*</span></label>
+              <input type="text" id="guest-name" placeholder="Contoh: Kak Ahmad Fauzi, M.Pd." required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all">
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Nama lengkap wajib diisi.</p>
+            </div>
+
+            <!-- Asal Instansi / Racana / Angkatan Purna -->
+            <div>
+              <label for="guest-origin" class="block text-sm font-bold text-royal-deep mb-2">Asal Instansi / Racana / Angkatan Purna <span class="text-red-500">*</span></label>
+              <input type="text" id="guest-origin" placeholder="Contoh: Purna Al-Faraby 2020 / Racana Brawijaya" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all">
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Asal instansi/racana/angkatan wajib diisi.</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-6">
+            <!-- Kategori Tamu -->
+            <div>
+              <label for="guest-category" class="block text-sm font-bold text-royal-deep mb-2">Kategori Tamu <span class="text-red-500">*</span></label>
+              <select id="guest-category" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm bg-white transition-all">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Purna Racana / Alumni">Purna Racana / Alumni</option>
+                <option value="Delegasi Racana / Kwartir">Delegasi Racana / Kwartir</option>
+                <option value="Pejabat Kampus / Pembina">Pimpinan UNIDA / Pembina</option>
+                <option value="ORMAWA / Tamu Umum">DEMA / UKM / Tamu Umum</option>
+              </select>
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Pilih kategori tamu.</p>
+            </div>
+
+            <!-- Nomor WhatsApp -->
+            <div>
+              <label for="guest-wa" class="block text-sm font-bold text-royal-deep mb-2">Nomor WhatsApp <span class="text-red-500">*</span></label>
+              <input type="tel" id="guest-wa" placeholder="Contoh: 081234567890" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all">
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Masukkan nomor WhatsApp valid.</p>
+            </div>
+
+            <!-- Status Kehadiran -->
+            <div>
+              <label for="guest-status" class="block text-sm font-bold text-royal-deep mb-2">Status Kehadiran <span class="text-red-500">*</span></label>
+              <select id="guest-status" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm bg-white transition-all">
+                <option value="Hadir di Lokasi">Hadir di Lokasi</option>
+                <option value="Hadir (Perwakilan / Delegasi)">Hadir (Perwakilan / Delegasi)</option>
+                <option value="Berhalangan Hadir (Kirim Doa)">Berhalangan Hadir (Kirim Doa)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ucapan & Doa -->
+          <div>
+            <label for="guest-wish" class="block text-sm font-bold text-royal-deep mb-2">Ucapan & Doa untuk Racana Al-Faraby 04091 <span class="text-red-500">*</span></label>
+            <textarea id="guest-wish" rows="3" placeholder="Tuliskan ucapan selamat, pesan kenangan, atau doa terbaik bagi Racana Al-Faraby UNIDA Ponorogo..." required
+              class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all"></textarea>
+            <p class="error-msg hidden text-xs text-red-600 mt-1">Ucapan & doa wajib diisi.</p>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" class="w-full bg-gradient-to-r from-royal-deep via-royal-primary to-royal-vivid hover:from-royal-dark hover:to-purple-600 text-white font-heading font-bold py-4 px-6 rounded-xl shadow-lg shadow-purple-300 transition-all flex items-center justify-center gap-2.5 text-base border border-royal-lilac/40">
+              <i class="fa-solid fa-ticket text-royal-goldBright"></i>
+              <span>Simpan Buku Tamu & Dapatkan E-Pass</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- ==================== E-PASS / KARTU TAMU DIGITAL (MUNCUL SETELAH SUBMIT) ==================== -->
+        <div id="epass-result" class="hidden">
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-royal-primary text-xs font-bold mb-2">
+              <i class="fa-solid fa-circle-check"></i> Buku Tamu Tercatat & Ucapan Ditampilkan!
+            </span>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-royal-deep">E-Pass Tamu Undangan</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Tunjukkan E-Pass digital ini kepada Panitia Penerima Tamu di pintu masuk Hall Utama UNIDA Ponorogo.</p>
+          </div>
+
+          <!-- Visual Kartu E-Pass VIP -->
+          <div class="max-w-xl mx-auto rounded-3xl overflow-hidden shadow-xl border-2 border-royal-lilac bg-gradient-to-br from-royal-deep via-royal-dark to-purple-950 text-white">
+            <!-- Top Header Pass dengan Emblem Logo Al-Faraby -->
+            <div class="bg-gradient-to-r from-royal-primary via-royal-vivid to-purple-600 px-6 py-3.5 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2.5">
+                <img src="logo-wajib-satuan.webp" alt="Logo Wajib Satuan Al-Faraby" onerror="this.style.display='none'" class="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shadow">
+                <div>
+                  <span class="block font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase leading-none">DIES NATALIS AL-FARABY</span>
+                  <span class="block text-[10px] text-purple-100 tracking-widest">GUDEP 04091 • UNIDA PONOROGO</span>
+                </div>
+              </div>
+              <span id="pass-code" class="font-mono font-extrabold text-xs sm:text-sm bg-royal-deep text-royal-goldBright px-3 py-1 rounded-lg border border-royal-lilac/30">ALF-2026-000</span>
+            </div>
+
+            <!-- Body Pass -->
+            <div class="p-6 sm:p-8 grid sm:grid-cols-12 gap-6 items-center">
+              <!-- Detail Tamu -->
+              <div class="sm:col-span-8 space-y-3">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-royal-lilac block">Nama Tamu Undangan</span>
+                  <h4 id="pass-name" class="font-serif font-bold text-xl sm:text-2xl text-white leading-snug"></h4>
+                  <p id="pass-origin" class="text-xs sm:text-sm text-royal-soft font-medium mt-0.5"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-purple-300 block">Kategori Tamu</span>
+                    <span id="pass-category" class="text-xs font-bold text-white"></span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-purple-300 block">Status RSVP</span>
+                    <span id="pass-status" class="text-xs font-bold text-emerald-300"></span>
+                  </div>
+                </div>
+
+                <div class="bg-white/10 border border-royal-lilac/30 rounded-xl p-3 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-royal-lilac block">Penempatan Kursi / Meja</span>
+                    <span id="pass-seat" class="font-heading font-extrabold text-base text-royal-goldBright">MEJA VIP-01 • KURSI A1</span>
+                  </div>
+                  <i class="fa-solid fa-chair text-royal-lilac text-xl"></i>
+                </div>
+              </div>
+
+              <!-- QR Code Simulasi SVG -->
+              <div class="sm:col-span-4 flex flex-col items-center justify-center bg-white p-3.5 rounded-2xl text-royal-deep shadow-inner">
+                <svg id="pass-qr" viewBox="0 0 100 100" class="w-28 h-28 text-royal-deep" fill="currentColor">
+                  <!-- Finder Patterns -->
+                  <path d="M5,5 h25 v25 h-25 z M10,10 v15 h15 v-15 z M14,14 h7 v7 h-7 z"/>
+                  <path d="M70,5 h25 v25 h-25 z M75,10 v15 h15 v-15 z M79,14 h7 v7 h-7 z"/>
+                  <path d="M5,70 h25 v25 h-25 z M10,75 v15 h15 v-15 z M14,79 h7 v7 h-7 z"/>
+                  <!-- Dynamic Data Modules -->
+                  <g id="qr-dynamic-cells">
+                    <rect x="36" y="8" width="6" height="6"/><rect x="48" y="8" width="6" height="6"/><rect x="58" y="14" width="6" height="6"/>
+                    <rect x="36" y="20" width="12" height="6"/><rect x="54" y="24" width="6" height="6"/><rect x="10" y="38" width="6" height="6"/>
+                    <rect x="22" y="38" width="12" height="6"/><rect x="42" y="36" width="6" height="12"/><rect x="54" y="38" width="12" height="6"/>
+                    <rect x="74" y="38" width="6" height="6"/><rect x="86" y="42" width="6" height="12"/><rect x="8" y="52" width="12" height="6"/>
+                    <rect x="28" y="54" width="6" height="6"/><rect x="48" y="54" width="6" height="6"/><rect x="64" y="52" width="12" height="6"/>
+                    <rect x="38" y="68" width="6" height="12"/><rect x="50" y="72" width="12" height="6"/><rect x="70" y="70" width="6" height="6"/>
+                    <rect x="82" y="74" width="10" height="6"/><rect x="48" y="86" width="14" height="6"/><rect x="70" y="84" width="6" height="10"/>
+                    <rect x="84" y="86" width="8" height="8"/>
+                  </g>
+                </svg>
+                <span class="text-[10px] font-mono font-bold tracking-wider mt-1.5 text-royal-primary">SCAN CHECK-IN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toast Salin -->
+          <div class="text-center mt-4">
+            <div id="copy-toast" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-royal-primary text-white text-xs font-semibold mb-3 shadow">
+              <i class="fa-solid fa-check"></i>
+              <span>Detail E-Pass berhasil disalin ke clipboard!</span>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi E-Pass -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto mt-3">
+            <button type="button" onclick="copyEPass()" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-royal-lavender hover:bg-royal-soft text-royal-deep font-heading font-bold text-sm px-5 py-3.5 rounded-xl border border-royal-lilac/60 transition-all">
+              <i class="fa-regular fa-copy"></i>
+              <span>Salin Detail E-Pass</span>
+            </button>
+            <a href="#ucapan-wall" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-royal-primary hover:bg-purple-800 text-white font-heading font-bold text-sm px-5 py-3.5 rounded-xl shadow transition-all">
+              <i class="fa-solid fa-heart text-royal-goldBright"></i>
+              <span>Lihat Ucapan Anda di Dinding</span>
+            </a>
+          </div>
+
+          <div class="text-center mt-5">
+            <button type="button" onclick="resetGuestbookForm()" class="text-xs text-slate-500 hover:text-royal-primary underline">
+              Registrasikan tamu undangan lainnya
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DINDING UCAPAN & DOA (LIVE GUESTBOOK WALL) ==================== -->
+  <section id="ucapan-wall" class="py-20 lg:py-28 bg-royal-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-block px-4 py-1 rounded-full bg-royal-lavender border border-royal-lilac/50 text-royal-primary font-bold text-xs uppercase tracking-widest mb-3">Guestbook Wall</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-royal-deep">Dinding Ucapan & Doa</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">Untaian doa dan harapan hangat dari Purna Racana Al-Faraby, Delegasi Sahabat, serta Tamu Kehormatan.</p>
+        </div>
+
+        <!-- Filter Kategori Ucapan -->
+        <div class="flex flex-wrap gap-2" id="wish-filters">
+          <button onclick="filterWishes('all', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal-deep text-white transition-all">Semua (<span id="total-wishes-badge">4</span>)</button>
+          <button onclick="filterWishes('Purna Racana / Alumni', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all">Purna Al-Faraby</button>
+          <button onclick="filterWishes('Delegasi Racana / Kwartir', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all">Delegasi & Kwartir</button>
+          <button onclick="filterWishes('Pejabat Kampus / Pembina', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all">Pembina & Kampus</button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Ucapan Live -->
+      <div id="wishes-grid" class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <!-- Kartu Ucapan akan di-render oleh JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-royal-deep text-purple-200 pt-16 pb-10 border-t border-royal-lilac/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Identitas Panitia -->
+        <div class="md:col-span-6">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center ring-2 ring-royal-lilac/40 overflow-hidden shrink-0">
+              <img src="logo-wajib-satuan.webp" alt="Logo Wajib Satuan Racana Al-Faraby" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
+            </div>
+            <div>
+              <span class="block font-serif font-bold text-white text-lg">Racana Al-Faraby 04091</span>
+              <span class="block text-xs text-royal-lilac">Universitas Darussalam (UNIDA) Gontor, Ponorogo</span>
+            </div>
+          </div>
+          <p class="text-sm text-purple-200/80 leading-relaxed max-w-md mb-4">
+            “Meniti Jalan Menapak Bumi Menggapai Ridho Lillah.” Terima kasih atas kehadiran dan doa restu Kakak-Kakak sekalian dalam menyemarakkan Dies Natalis Racana Al-Faraby.
+          </p>
+          <p class="text-xs text-royal-goldBright font-semibold">
+            <i class="fa-solid fa-location-dot mr-1.5"></i> Sanggar Bakti Racana Al-Faraby, Kampus Pusat UNIDA Gontor, Siman, Ponorogo
+          </p>
+        </div>
+
+        <!-- Narahubung Penerima Tamu (LO) -->
+        <div class="md:col-span-6">
+          <h4 class="font-heading font-bold text-white text-base mb-4">Liaison Officer (LO) & Penerima Tamu</h4>
+          <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="bg-white/5 border border-royal-lilac/20 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="block font-bold text-white">Kak Muhammad Farhan</span>
+                <span class="text-xs text-royal-lilac">LO Purna Racana & Pembina</span>
+              </div>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <i class="fa-brands fa-whatsapp"></i> Hubungi
+              </a>
+            </div>
+
+            <div class="bg-white/5 border border-royal-lilac/20 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="block font-bold text-white">Kak Nabila Zahra</span>
+                <span class="text-xs text-royal-lilac">LO Delegasi Racana & Kwartir</span>
+              </div>
+              <a href="https://wa.me/6289876543210" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <i class="fa-brands fa-whatsapp"></i> Hubungi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-purple-300/75 gap-4">
+        <p>&copy; 2026 Racana Al-Faraby 04091 — UNIDA Gontor Ponorogo. Satyaku Kudarmakan, Darmaku Kubaktikan.</p>
+        <p>Sistem Buku Tamu Digital & RSVP Dies Natalis</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Countdown Timer Real-Time menuju 19 Desember 2026 19:30 WIB
+    const eventTargetDate = new Date('2026-12-19T19:30:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventTargetDate - now;
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      if (!elDays) return;
+
+      if (distance <= 0) {
+        elDays.textContent = '00';
+        elHours.textContent = '00';
+        elMinutes.textContent = '00';
+        elSeconds.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      elDays.textContent = String(days).padStart(2, '0');
+      elHours.textContent = String(hours).padStart(2, '0');
+      elMinutes.textContent = String(minutes).padStart(2, '0');
+      elSeconds.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Data Awal Dinding Ucapan & Doa (Racana Al-Faraby 04091 UNIDA Ponorogo)
+    const initialWishes = [
+      {
+        name: "Kak Dr. H. Ahmad Hidayatullah, M.A.",
+        origin: "Majelis Pembimbing Gugus Depan (Mabigus) UNIDA Gontor",
+        category: "Pejabat Kampus / Pembina",
+        status: "Hadir di Lokasi",
+        wish: "Barakallah fiikum atas terselenggaranya Dies Natalis Racana Al-Faraby 04091. Teruslah meniti jalan menapak bumi menggapai ridho Lillah, mencetak kader pemimpin umat yang berjiwa Satya dan Darma Pramuka.",
+        time: "Baru saja"
+      },
+      {
+        name: "Kak Fajar Maulana, S.H.I.",
+        origin: "Purna Racana Al-Faraby • Ketua Dewan Racana 2019",
+        category: "Purna Racana / Alumni",
+        status: "Hadir di Lokasi",
+        wish: "Selamat ulang tahun Racana Al-Faraby tercinta! Selalu bangga melihat adik-adik Dewan Racana 04091 menjaga marwah adat dan semangat pengabdian di Bumi Reyog Ponorogo. Sampai bertemu di Hall Utama!",
+        time: "18 menit lalu"
+      },
+      {
+        name: "Dewan Racana Putra & Putri",
+        origin: "Racana Universitas Brawijaya • Delegasi Sahabat",
+        category: "Delegasi Racana / Kwartir",
+        status: "Hadir (Perwakilan / Delegasi)",
+        wish: "Selamat Dies Natalis untuk saudara kami Racana Al-Faraby 04091 UNIDA Gontor! Semoga semakin jaya, istiqamah dalam pengabdian masyarakat, dan ukhuwah antar-Racana semakin erat. Salam Pramuka!",
+        time: "1 jam lalu"
+      },
+      {
+        name: "Kak Rina Kartikasari, M.Pd.",
+        origin: "Andalan Cabang Kwartir Cabang Ponorogo",
+        category: "Delegasi Racana / Kwartir",
+        status: "Hadir di Lokasi",
+        wish: "Apresiasi setinggi-tingginya untuk Racana Al-Faraby UNIDA Gontor yang senantiasa aktif bersinergi bersama Kwarcab Ponorogo. Sukses selalu untuk malam puncak Dies Natalis!",
+        time: "2 jam lalu"
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    // Render Kartu Ucapan ke Dinding Ucapan
+    function renderWishes() {
+      const grid = document.getElementById('wishes-grid');
+      const totalBadge = document.getElementById('total-wishes-badge');
+      const heroCount = document.getElementById('hero-wish-count');
+      
+      totalBadge.textContent = initialWishes.length;
+      if (heroCount) heroCount.textContent = initialWishes.length;
+
+      const filtered = activeFilter === 'all'
+        ? initialWishes
+        : initialWishes.filter(item => item.category === activeFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-purple-200">
+            <p class="text-slate-500 text-sm">Belum ada ucapan pada kategori ini. Jadilah yang pertama mengirimkan ucapan!</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        // Warna badge kategori bernuansa ungu royal & lavender
+        let badgeStyle = 'bg-royal-lavender text-royal-primary border-royal-lilac/60';
+        if (item.category.includes('Purna')) badgeStyle = 'bg-royal-deep text-royal-soft border-royal-deep';
+        if (item.category.includes('Pejabat')) badgeStyle = 'bg-royal-primary text-white border-royal-primary';
+
+        return `
+          <div class="animate-wish bg-white rounded-2xl p-6 sm:p-7 border border-purple-200/80 shadow-sm hover:shadow-md hover:shadow-purple-200/40 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold border ${badgeStyle}">
+                  ${escapeHTML(item.category)}
+                </span>
+                <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                  <i class="fa-regular fa-clock"></i> ${escapeHTML(item.time)}
+                </span>
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic mb-6">
+                “${escapeHTML(item.wish)}”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-purple-100 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-royal-lavender border border-royal-lilac text-royal-deep font-serif font-bold flex items-center justify-center shrink-0">
+                  ${escapeHTML(item.name.charAt(0).toUpperCase())}
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-royal-deep">${escapeHTML(item.name)}</h4>
+                  <p class="text-xs text-slate-500">${escapeHTML(item.origin)}</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-royal-primary bg-royal-lavender px-2.5 py-1 rounded-lg">
+                <i class="fa-solid fa-check"></i> ${escapeHTML(item.status.split(' ')[0])}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterWishes(category, btnEl) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all';
+      });
+      btnEl.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal-deep text-white transition-all';
+      renderWishes();
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+
+    // Render awal saat halaman dibuka
+    renderWishes();
+
+    // 4. Form Buku Tamu Submit & Generate E-Pass
+    const guestForm = document.getElementById('guestbook-form');
+    const epassResult = document.getElementById('epass-result');
+    let latestEPassText = '';
+
+    guestForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+
+      const requiredIds = ['guest-name', 'guest-origin', 'guest-category', 'guest-wa', 'guest-wish'];
+      requiredIds.forEach(id => {
+        const el = document.getElementById(id);
+        const err = el.parentElement.querySelector('.error-msg');
+        let valid = el.value.trim() !== '';
+
+        if (id === 'guest-wa' && valid) {
+          valid = el.value.replace(/\D/g, '').length >= 9;
+        }
+
+        if (!valid) {
+          isValid = false;
+          el.classList.add('border-red-500', 'bg-red-50/40');
+          if (err) err.classList.remove('hidden');
+        } else {
+          el.classList.remove('border-red-500', 'bg-red-50/40');
+          if (err) err.classList.add('hidden');
+        }
+      });
+
+      if (!isValid) return;
+
+      const nameVal = document.getElementById('guest-name').value.trim();
+      const originVal = document.getElementById('guest-origin').value.trim();
+      const categoryVal = document.getElementById('guest-category').value;
+      const statusVal = document.getElementById('guest-status').value;
+      const wishVal = document.getElementById('guest-wish').value.trim();
+
+      // Penentuan Kode E-Pass & Nomor Meja/Kursi otomatis berdasarkan Kategori Tamu
+      const randomNum = Math.floor(100 + Math.random() * 899);
+      const seatNum = Math.floor(1 + Math.random() * 24);
+      const passCode = `ALF-2026-${randomNum}`;
+
+      let seatAssignment = `AREA REGULER C • KURSI C-${seatNum}`;
+      if (categoryVal.includes('Pejabat')) {
+        seatAssignment = `MEJA VIP UTAMA • KURSI V-${Math.ceil(seatNum / 2)}`;
+      } else if (categoryVal.includes('Purna')) {
+        seatAssignment = `MEJA ALUMNI A • KURSI A-${seatNum}`;
+      } else if (categoryVal.includes('Delegasi')) {
+        seatAssignment = `MEJA SAHABAT B • KURSI B-${seatNum}`;
+      }
+
+      if (statusVal.includes('Berhalangan')) {
+        seatAssignment = 'PARTISIPASI DOA (NON-FISIK)';
+      }
+
+      // Isi data ke Kartu E-Pass
+      document.getElementById('pass-code').textContent = passCode;
+      document.getElementById('pass-name').textContent = nameVal;
+      document.getElementById('pass-origin').textContent = originVal;
+      document.getElementById('pass-category').textContent = categoryVal;
+      document.getElementById('pass-status').textContent = statusVal;
+      document.getElementById('pass-seat').textContent = seatAssignment;
+
+      latestEPassText =
+`E-PASS DIES NATALIS RACANA AL-FARABY 04091
+Kampus    : UNIDA Gontor, Ponorogo
+Kode Pass : ${passCode}
+Nama      : ${nameVal}
+Asal      : ${originVal}
+Kategori  : ${categoryVal}
+Status    : ${statusVal}
+Kursi/Meja: ${seatAssignment}`;
+
+      // Tambahkan ucapan langsung ke Dinding Ucapan (Live)
+      initialWishes.unshift({
+        name: nameVal,
+        origin: originVal,
+        category: categoryVal,
+        status: statusVal,
+        wish: wishVal,
+        time: "Baru saja"
+      });
+      renderWishes();
+
+      // Tampilkan E-Pass
+      guestForm.classList.add('hidden');
+      epassResult.classList.remove('hidden');
+      epassResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Salin Detail E-Pass
+    function copyEPass() {
+      const temp = document.createElement('textarea');
+      temp.value = latestEPassText;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3500);
+      } catch (e) {
+        console.error(e);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Reset Form untuk Tamu Berikutnya
+    function resetGuestbookForm() {
+      guestForm.reset();
+      epassResult.classList.add('hidden');
+      guestForm.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Tamu & RSVP — Dies Natalis Racana Al-Faraby 04091 UNIDA Ponorogo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            royal: {
+              deep: '#2E1065',      // Ungu Gelap Pekat
+              dark: '#3B0764',      // Ungu Royal Tua
+              primary: '#7E22CE',   // Ungu Royal Utama
+              vivid: '#9333EA',     // Ungu Cerah
+              lilac: '#C084FC',     // Ungu Muda Pastel
+              soft: '#E9D5FF',      // Ungu Muda Lembut
+              lavender: '#F3E8FF',  // Lavender Lembut (Card/Section)
+              mist: '#FAF5FF',      // Latar Utama Lavender Muda
+              gold: '#D97706',      // Aksen Emas Hangat
+              goldBright: '#F59E0B',// Aksen Emas Terang
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Pola latar belakang mewah bernuansa perpaduan ungu royal & lavender */
+    .royal-pattern {
+      background-color: #2E1065;
+      background-image: 
+        radial-gradient(circle at 18% 22%, rgba(192, 132, 252, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, rgba(126, 34, 206, 0.35) 0%, transparent 50%),
+        radial-gradient(rgba(233, 213, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* Logo Wajib Satuan 04091 sebagai watermark di tengah Hero Section */
+    .hero-logo-watermark {
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.92) 32%, rgba(0, 0, 0, 0.35) 56%, transparent 74%);
+      filter: drop-shadow(0 0 36px rgba(192, 132, 252, 0.45)) contrast(1.06) saturate(1.12);
+    }
+
+    /* Kolase foto kegiatan di sekeliling logo Wajib Satuan pada Hero */
+    .hero-photo-wall {
+      position: absolute;
+      inset: 84px 0 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-photo-card {
+      position: absolute;
+      width: clamp(180px, 15vw, 238px);
+      aspect-ratio: 4 / 5;
+      padding: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 213, 255, 0.72);
+      border-radius: 1.35rem;
+      background: linear-gradient(145deg, rgba(233, 213, 255, 0.88), rgba(192, 132, 252, 0.45));
+      box-shadow: 0 22px 58px rgba(15, 4, 40, 0.48), 0 0 24px rgba(192, 132, 252, 0.16);
+      opacity: 0.42;
+      will-change: transform;
+    }
+    .hero-photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.05rem;
+      filter: saturate(0.82) contrast(1.04);
+    }
+    .hero-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 1.05rem;
+      background: linear-gradient(155deg, rgba(46, 16, 101, 0.02) 18%, rgba(46, 16, 101, 0.34) 100%);
+    }
+    .hero-photo-card--one {
+      top: 22px;
+      left: clamp(24px, 4.5vw, 78px);
+      transform: rotate(-8deg);
+    }
+    .hero-photo-card--two {
+      top: 42px;
+      right: clamp(24px, 4.5vw, 78px);
+      transform: rotate(8deg);
+    }
+    .hero-photo-card--three {
+      top: 390px;
+      left: clamp(38px, 7vw, 118px);
+      width: clamp(165px, 13.5vw, 215px);
+      transform: rotate(6deg);
+    }
+    .hero-photo-card--four {
+      top: 370px;
+      right: clamp(38px, 7vw, 118px);
+      width: clamp(165px, 13.5vw, 215px);
+      transform: rotate(-6deg);
+    }
+    @media (max-width: 1279px) {
+      .hero-photo-card {
+        width: clamp(112px, 14vw, 168px);
+        opacity: 0.23;
+        border-radius: 1rem;
+      }
+      .hero-photo-card--one { top: 56px; left: -18px; }
+      .hero-photo-card--two { top: 72px; right: -18px; }
+      .hero-photo-card--three,
+      .hero-photo-card--four { display: none; }
+    }
+    @media (max-width: 639px) {
+      .hero-photo-wall { inset: 76px 0 0; }
+      .hero-photo-card {
+        width: 94px;
+        padding: 3px;
+        opacity: 0.16;
+        border-radius: 0.8rem;
+      }
+      .hero-photo-card img { border-radius: 0.62rem; }
+      .hero-photo-card::after { inset: 3px; border-radius: 0.62rem; }
+      .hero-photo-card--one { top: 42px; left: -28px; transform: rotate(-10deg); }
+      .hero-photo-card--two { top: 54px; right: -28px; transform: rotate(10deg); }
+    }
+
+    /* Animasi muncul halus untuk kartu ucapan baru */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-wish {
+      animation: fadeSlideUp 0.5s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-royal-mist text-slate-800 font-sans antialiased selection:bg-royal-primary selection:text-white">
+
+  <!-- ==================== 1. NAVBAR ELEGAN ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-royal-deep/95 backdrop-blur-md border-b border-royal-lilac/25 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo & Identitas Racana Al-Faraby -->
+        <a href="#beranda" class="flex items-center gap-3.5 group">
+          <div class="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center shadow-lg shadow-purple-950/60 ring-2 ring-royal-lilac/50 group-hover:scale-105 transition-transform overflow-hidden">
+            <img src="logo-wajib-satuan.jpg" alt="Logo Wajib Satuan Racana Al-Faraby 04091" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-royal-soft text-base sm:text-lg leading-tight tracking-wide">DIES NATALIS RACANA</span>
+            <span class="block text-[11px] sm:text-xs font-medium text-royal-lilac tracking-wider uppercase">Al-Faraby 04091 • UNIDA Ponorogo</span>
+          </div>
+        </a>
+
+        <!-- Menu Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-purple-100">
+          <a href="#beranda" class="hover:text-royal-goldBright transition-colors">Beranda</a>
+          <a href="#kategori" class="hover:text-royal-goldBright transition-colors">Tamu Undangan</a>
+          <a href="#rundown" class="hover:text-royal-goldBright transition-colors">Susunan Acara</a>
+          <a href="#ucapan-wall" class="hover:text-royal-goldBright transition-colors">Dinding Ucapan</a>
+        </nav>
+
+        <!-- Tombol Aksi & Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="#buku-tamu" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-royal-vivid to-royal-primary hover:from-purple-500 hover:to-purple-600 text-white font-heading font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md shadow-purple-950/40 border border-royal-lilac/30 transition-all">
+            <i class="fa-solid fa-book-open-reader text-royal-goldBright"></i>
+            <span>Isi Buku Tamu</span>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-royal-lilac hover:bg-white/10 transition-colors">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-royal-dark border-b border-royal-lilac/20 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+      <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Beranda</a>
+      <a href="#kategori" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Kategori Tamu Undangan</a>
+      <a href="#rundown" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Susunan Acara</a>
+      <a href="#ucapan-wall" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-purple-100 hover:bg-white/10 hover:text-royal-goldBright">Dinding Ucapan & Doa</a>
+      <div class="pt-2">
+        <a href="#buku-tamu" class="mobile-link block w-full text-center bg-gradient-to-r from-royal-vivid to-royal-primary text-white font-heading font-extrabold py-3.5 rounded-xl shadow border border-royal-lilac/30">
+          Isi Buku Tamu & RSVP
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION DENGAN BACKGROUND LOGO AL-FARABY ==================== -->
+  <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 royal-pattern text-white overflow-hidden">
+    <!-- Background Utama: Watermark Logo Wajib Satuan Racana Al-Faraby 3D di Tengah Hero -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden z-0">
+      <!-- Aura Cahaya Ungu Muda di Belakang Logo -->
+      <div class="absolute w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] lg:w-[680px] lg:h-[680px] rounded-full bg-royal-lilac/20 blur-3xl"></div>
+      <!-- Gambar Logo dengan Radial Mask agar Menyatu Halus -->
+      <img 
+        src="logo-wajib-satuan.jpg" 
+        alt="Watermark Logo Wajib Satuan Racana Al-Faraby UNIDA Ponorogo" 
+        onerror="this.style.display='none'"
+        class="hero-logo-watermark w-[220px] sm:w-[280px] lg:w-[340px] max-w-none object-contain opacity-30 sm:opacity-35 select-none transform -translate-y-4 sm:translate-y-0"
+      >
+      <!-- Lapisan Gradient Gelap Tipis agar Teks Tetap Kontras & Tajam -->
+      <div class="absolute inset-0 bg-gradient-to-b from-royal-deep/65 via-royal-deep/45 to-royal-deep/85"></div>
+    </div>
+
+    <!-- Foto kegiatan Racana mengelilingi logo resmi; gambar dibuat dekoratif agar teks tetap terbaca. -->
+    <div class="hero-photo-wall" aria-hidden="true">
+      <figure class="hero-photo-card hero-photo-card--one">
+        <img src="assets/foto-kegiatan-1.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--two">
+        <img src="assets/foto-kegiatan-2.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--three">
+        <img src="assets/foto-kegiatan-3.jpg" alt="">
+      </figure>
+      <figure class="hero-photo-card hero-photo-card--four">
+        <img src="assets/foto-kegiatan-4.jpg" alt="">
+      </figure>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Logo Wajib Satuan Racana Al-Faraby 04091 -->
+        <div class="flex justify-center mb-7">
+          <div class="rounded-[2rem] bg-gradient-to-br from-royal-goldBright via-white to-royal-lilac p-[3px] shadow-2xl shadow-purple-950/50 ring-1 ring-white/40">
+            <div class="rounded-[1.85rem] bg-white p-2.5">
+              <img
+                src="logo-wajib-satuan.jpg"
+                alt="Logo Wajib Satuan Racana Al-Faraby 04091 UNIDA Ponorogo"
+                width="74"
+                height="71"
+                fetchpriority="high"
+                class="w-32 h-32 sm:w-40 sm:h-40 object-contain rounded-[1.4rem]"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Lencana Resmi -->
+        <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/40 text-royal-soft text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 shadow-lg">
+          <i class="fa-solid fa-sparkles text-royal-goldBright"></i>
+          <span>Portal Penerimaan Tamu & RSVP Resmi • Gudep 04091</span>
+        </div>
+
+        <!-- Judul Utama -->
+        <p class="font-serif italic text-royal-lilac text-lg sm:text-2xl mb-2 drop-shadow">Selamat Datang di Puncak Perayaan</p>
+        <h1 class="font-serif font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight text-white mb-4 drop-shadow-md">
+          Dies Natalis <span class="text-transparent bg-clip-text bg-gradient-to-r from-royal-soft via-royal-lilac to-royal-goldBright">Racana Al-Faraby</span><br>
+          <span class="text-2xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-purple-100">UNIDA Gontor • Ponorogo</span>
+        </h1>
+
+        <!-- Moto Racana dari Logo -->
+        <p class="font-serif italic text-royal-goldBright text-base sm:text-xl font-semibold tracking-wide mb-5 drop-shadow">
+          “Meniti Jalan Menapak Bumi Menggapai Ridho Lillah”
+        </p>
+
+        <!-- Deskripsi Sambutan -->
+        <p class="text-purple-100/90 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-sm">
+          Suatu kehormatan bagi keluarga besar <strong class="text-white">Gugus Depan 04091 Racana Al-Faraby</strong> menyambut kehadiran Kakak-Kakak Purna Racana, Delegasi Racana Sahabat, Jajaran Kwartir, serta Pimpinan & Pembina Universitas Darussalam Gontor.
+        </p>
+        <!-- Info Tanggal, Waktu & Lokasi -->
+        <div class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10 text-left">
+          <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-royal-primary/40 text-royal-soft flex items-center justify-center shrink-0 text-lg border border-royal-lilac/30">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Hari & Tanggal</span>
+              <span class="font-heading font-bold text-sm text-white">Sabtu, 8 Januari 2027</span>
+            </div>
+          </div>
+
+          <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-royal-primary/40 text-royal-soft flex items-center justify-center shrink-0 text-lg border border-royal-lilac/30">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Waktu & Dresscode</span>
+              <span class="font-heading font-bold text-sm text-white">19.30 WIB • Seragam Pramuka / Batik</span>
+            </div>
+          </div>
+
+          <div class="bg-royal-dark/70 backdrop-blur-md border border-royal-lilac/30 rounded-2xl p-4 flex items-center gap-3.5 shadow-md">
+            <div class="w-11 h-11 rounded-xl bg-royal-primary/40 text-royal-soft flex items-center justify-center shrink-0 text-lg border border-royal-lilac/30">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-royal-lilac">Tempat Acara</span>
+              <span class="font-heading font-bold text-sm text-white">Balai Desa Purwosari, Ponorogo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Cepat (CTA) -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#buku-tamu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-royal-vivid via-royal-primary to-purple-800 hover:from-purple-500 hover:to-purple-700 text-white font-heading font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-purple-950/60 border border-royal-lilac/40 transition-all transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-signature text-royal-goldBright"></i>
+            <span>Konfirmasi Kehadiran & Buku Tamu</span>
+          </a>
+          <a href="https://maps.app.goo.gl/dwrnPK9XNrLvpC1QA?g_st=aw" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royal-dark/70 hover:bg-royal-dark/90 backdrop-blur-md border border-royal-lilac/40 text-white font-heading font-semibold px-7 py-4 rounded-xl transition-all">
+            <i class="fa-solid fa-map-location-dot text-royal-goldBright text-lg"></i>
+            <span>Ke Tempat Acara</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. KATEGORI TAMU UNDANGAN ==================== -->
+  <section id="kategori" class="py-20 bg-royal-mist border-b border-purple-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-royal-lavender border border-royal-lilac/50 text-royal-primary font-bold text-xs uppercase tracking-widest mb-3">Penyambutan Kehormatan</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-royal-deep mb-3">Kategori Tamu Undangan</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Panitia Penerimaan Tamu Racana Al-Faraby 04091 telah menyiapkan alur penyambutan dan area duduk khusus sesuai kategori kehadiran Kakak.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Kategori 1: Purna Racana -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja Penerima A • Area Alumni</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">Purna Racana Al-Faraby</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Kakak-kakak Dewan Racana terdahulu dan alumni lintas angkatan Racana Al-Faraby 04091 yang telah meletakkan pondasi pengabdian.
+          </p>
+        </div>
+
+        <!-- Kategori 2: Delegasi Racana & Kwartir -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-handshake-angle"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja Penerima B • Area Sahabat</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">Delegasi Racana & Kwartir</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Perwakilan Racana perguruan tinggi sahabat se-Nusantara, DKC Ponorogo, DKD Jawa Timur, serta jajaran Kwartir Cabang & Daerah.
+          </p>
+        </div>
+
+        <!-- Kategori 3: Pejabat Kampus & Pembina -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-landmark"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja VIP Utama • Baris Depan</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">Pimpinan UNIDA & Pembina</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Majelis Pembimbing Gugus Depan (Mabigus), Rektorat Universitas Darussalam Gontor, Pembina Racana, dan Sesepuh Adat 04091.
+          </p>
+        </div>
+
+        <!-- Kategori 4: Tamu Umum & ORMAWA -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-200/80 shadow-sm hover:border-royal-primary hover:shadow-md hover:shadow-purple-200/50 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-primary to-royal-dark text-royal-soft flex items-center justify-center text-xl mb-5 shadow-sm">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-royal-primary">Meja Penerima C • Area Reguler</span>
+          <h3 class="font-heading font-bold text-lg text-royal-deep mt-1 mb-2">DEMA, UKM & Tamu Umum</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Perwakilan Dewan Mahasiswa (DEMA), UKM sahabat UNIDA Gontor, mitra pengabdian Ponorogo, serta rekan mahasiswa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SUSUNAN ACARA (RUNDOWN) ==================== -->
+  <section id="rundown" class="py-20 bg-white border-b border-purple-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-royal-lavender border border-royal-lilac/50 text-royal-primary font-bold text-xs uppercase tracking-widest mb-3">Agenda Puncak</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl text-royal-deep mb-3">Susunan Acara Dies Natalis</h2>
+        <p class="text-slate-600 text-sm sm:text-base">Sabtu, 19 Desember 2026 • Hall Utama Universitas Darussalam Gontor, Ponorogo</p>
+      </div>
+
+      <!-- Timeline Vertical Elegan -->
+      <div class="relative border-l-2 border-royal-lilac ml-4 sm:ml-6 space-y-8">
+        <!-- Item 1 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-primary ring-4 ring-royal-lavender"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">19.30 – 20.00 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Penyambutan Tamu & Registrasi Ulang</h3>
+              <p class="text-sm text-slate-600 mt-1">Scan E-Pass Digital di Meja Penerima Tamu Al-Faraby, sesi foto <em>Photobooth</em>, serta suguhan selamat datang.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Lobby Hall Utama</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-deep ring-4 ring-purple-200"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">20.00 – 20.45 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Upacara Adat Racana Al-Faraby & Pembukaan</h3>
+              <p class="text-sm text-slate-600 mt-1">Prosesi Adat 04091, pembacaan Sandi Racana Al-Faraby, menyanyikan Indonesia Raya & Hymne Satya Darma Pramuka, serta sambutan Mabigus.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Panggung Utama</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-deep ring-4 ring-purple-200"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">20.45 – 21.30 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Prosesi Potong Tumpeng & Kaleidoskop Bakti</h3>
+              <p class="text-sm text-slate-600 mt-1">Pemutaran dokumenter jejak pengabdian Racana Al-Faraby UNIDA Ponorogo, pemotongan tumpeng oleh Pembina & Purna Racana, serta penganugerahan anggota teladan.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Panggung Utama</span>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="relative pl-8">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royal-primary ring-4 ring-royal-lavender"></span>
+          <div class="bg-royal-mist border border-purple-200/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-royal-primary uppercase tracking-wider">21.30 – 22.30 WIB</span>
+              <h3 class="font-heading font-bold text-lg text-royal-deep mt-0.5">Malam Keakraban, Ramah Tamah & Pentas Seni</h3>
+              <p class="text-sm text-slate-600 mt-1">Ramah tamah bersama, <em>sharing session</em> Purna Racana Al-Faraby, penampilan seni budaya Ponorogo & akustik, serta sesi foto bersama seluruh delegasi.</p>
+            </div>
+            <span class="self-start sm:self-center px-3 py-1 rounded-lg bg-royal-lavender text-royal-dark text-xs font-semibold shrink-0">Aula Ramah Tamah</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FORM BUKU TAMU DIGITAL & E-PASS ==================== -->
+  <section id="buku-tamu" class="py-20 lg:py-28 royal-pattern relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center text-white mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/10 border border-royal-lilac/40 text-royal-soft font-bold text-xs uppercase tracking-widest mb-3">Registrasi Kehadiran</span>
+        <h2 class="font-serif font-bold text-3xl sm:text-4xl mb-3">Buku Tamu Digital & RSVP</h2>
+        <p class="text-purple-100/90 text-sm sm:text-base max-w-2xl mx-auto">
+          Silakan isi buku tamu untuk mendapatkan <strong class="text-royal-goldBright">E-Pass Digital & Nomor Kursi/Meja</strong> sekaligus mengirimkan doa terbaik bagi Racana Al-Faraby 04091.
+        </p>
+      </div>
+
+      <!-- Card Container -->
+      <div class="bg-white rounded-3xl shadow-2xl shadow-purple-950/60 p-6 sm:p-10 lg:p-12 border border-royal-lilac/40">
+        
+        <!-- FORM BUKU TAMU -->
+        <form id="guestbook-form" class="space-y-6" novalidate>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <!-- Nama Lengkap & Gelar -->
+            <div>
+              <label for="guest-name" class="block text-sm font-bold text-royal-deep mb-2">Nama Lengkap / Nama Adat <span class="text-red-500">*</span></label>
+              <input type="text" id="guest-name" placeholder="Contoh: Kak Ahmad Fauzi, M.Pd." required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all">
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Nama lengkap wajib diisi.</p>
+            </div>
+
+            <!-- Asal Instansi / Racana / Angkatan Purna -->
+            <div>
+              <label for="guest-origin" class="block text-sm font-bold text-royal-deep mb-2">Asal Instansi / Racana / Angkatan Purna <span class="text-red-500">*</span></label>
+              <input type="text" id="guest-origin" placeholder="Contoh: Purna Al-Faraby 2020 / Racana Brawijaya" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all">
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Asal instansi/racana/angkatan wajib diisi.</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-6">
+            <!-- Kategori Tamu -->
+            <div>
+              <label for="guest-category" class="block text-sm font-bold text-royal-deep mb-2">Kategori Tamu <span class="text-red-500">*</span></label>
+              <select id="guest-category" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm bg-white transition-all">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Purna Racana / Alumni">Purna Racana / Alumni</option>
+                <option value="Delegasi Racana / Kwartir">Delegasi Racana / Kwartir</option>
+                <option value="Pejabat Kampus / Pembina">Pimpinan UNIDA / Pembina</option>
+                <option value="ORMAWA / Tamu Umum">DEMA / UKM / Tamu Umum</option>
+              </select>
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Pilih kategori tamu.</p>
+            </div>
+
+            <!-- Nomor WhatsApp -->
+            <div>
+              <label for="guest-wa" class="block text-sm font-bold text-royal-deep mb-2">Nomor WhatsApp <span class="text-red-500">*</span></label>
+              <input type="tel" id="guest-wa" placeholder="Contoh: 081234567890" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all">
+              <p class="error-msg hidden text-xs text-red-600 mt-1">Masukkan nomor WhatsApp valid.</p>
+            </div>
+
+            <!-- Status Kehadiran -->
+            <div>
+              <label for="guest-status" class="block text-sm font-bold text-royal-deep mb-2">Status Kehadiran <span class="text-red-500">*</span></label>
+              <select id="guest-status" required
+                class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm bg-white transition-all">
+                <option value="Hadir di Lokasi">Hadir di Lokasi</option>
+                <option value="Hadir (Perwakilan / Delegasi)">Hadir (Perwakilan / Delegasi)</option>
+                <option value="Berhalangan Hadir (Kirim Doa)">Berhalangan Hadir (Kirim Doa)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ucapan & Doa -->
+          <div>
+            <label for="guest-wish" class="block text-sm font-bold text-royal-deep mb-2">Ucapan & Doa untuk Racana Al-Faraby 04091 <span class="text-red-500">*</span></label>
+            <textarea id="guest-wish" rows="3" placeholder="Tuliskan ucapan selamat, pesan kenangan, atau doa terbaik bagi Racana Al-Faraby UNIDA Ponorogo..." required
+              class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-royal-primary focus:border-royal-primary text-sm transition-all"></textarea>
+            <p class="error-msg hidden text-xs text-red-600 mt-1">Ucapan & doa wajib diisi.</p>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" class="w-full bg-gradient-to-r from-royal-deep via-royal-primary to-royal-vivid hover:from-royal-dark hover:to-purple-600 text-white font-heading font-bold py-4 px-6 rounded-xl shadow-lg shadow-purple-300 transition-all flex items-center justify-center gap-2.5 text-base border border-royal-lilac/40">
+              <i class="fa-solid fa-ticket text-royal-goldBright"></i>
+              <span>Simpan Buku Tamu & Dapatkan E-Pass</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- ==================== E-PASS / KARTU TAMU DIGITAL (MUNCUL SETELAH SUBMIT) ==================== -->
+        <div id="epass-result" class="hidden">
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 text-royal-primary text-xs font-bold mb-2">
+              <i class="fa-solid fa-circle-check"></i> Buku Tamu Tercatat & Ucapan Ditampilkan!
+            </span>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-royal-deep">E-Pass Tamu Undangan</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Tunjukkan E-Pass digital ini kepada Panitia Penerima Tamu di pintu masuk Hall Utama UNIDA Ponorogo.</p>
+          </div>
+
+          <!-- Visual Kartu E-Pass VIP -->
+          <div class="max-w-xl mx-auto rounded-3xl overflow-hidden shadow-xl border-2 border-royal-lilac bg-gradient-to-br from-royal-deep via-royal-dark to-purple-950 text-white">
+            <!-- Top Header Pass dengan Emblem Logo Al-Faraby -->
+            <div class="bg-gradient-to-r from-royal-primary via-royal-vivid to-purple-600 px-6 py-3.5 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2.5">
+                <img src="logo-wajib-satuan.webp" alt="Logo Wajib Satuan Al-Faraby" onerror="this.style.display='none'" class="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shadow">
+                <div>
+                  <span class="block font-heading font-extrabold text-xs sm:text-sm tracking-wider uppercase leading-none">DIES NATALIS AL-FARABY</span>
+                  <span class="block text-[10px] text-purple-100 tracking-widest">GUDEP 04091 • UNIDA PONOROGO</span>
+                </div>
+              </div>
+              <span id="pass-code" class="font-mono font-extrabold text-xs sm:text-sm bg-royal-deep text-royal-goldBright px-3 py-1 rounded-lg border border-royal-lilac/30">ALF-2026-000</span>
+            </div>
+
+            <!-- Body Pass -->
+            <div class="p-6 sm:p-8 grid sm:grid-cols-12 gap-6 items-center">
+              <!-- Detail Tamu -->
+              <div class="sm:col-span-8 space-y-3">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-royal-lilac block">Nama Tamu Undangan</span>
+                  <h4 id="pass-name" class="font-serif font-bold text-xl sm:text-2xl text-white leading-snug"></h4>
+                  <p id="pass-origin" class="text-xs sm:text-sm text-royal-soft font-medium mt-0.5"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/15">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-purple-300 block">Kategori Tamu</span>
+                    <span id="pass-category" class="text-xs font-bold text-white"></span>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-purple-300 block">Status RSVP</span>
+                    <span id="pass-status" class="text-xs font-bold text-emerald-300"></span>
+                  </div>
+                </div>
+
+                <div class="bg-white/10 border border-royal-lilac/30 rounded-xl p-3 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-royal-lilac block">Penempatan Kursi / Meja</span>
+                    <span id="pass-seat" class="font-heading font-extrabold text-base text-royal-goldBright">MEJA VIP-01 • KURSI A1</span>
+                  </div>
+                  <i class="fa-solid fa-chair text-royal-lilac text-xl"></i>
+                </div>
+              </div>
+
+              <!-- QR Code Simulasi SVG -->
+              <div class="sm:col-span-4 flex flex-col items-center justify-center bg-white p-3.5 rounded-2xl text-royal-deep shadow-inner">
+                <svg id="pass-qr" viewBox="0 0 100 100" class="w-28 h-28 text-royal-deep" fill="currentColor">
+                  <!-- Finder Patterns -->
+                  <path d="M5,5 h25 v25 h-25 z M10,10 v15 h15 v-15 z M14,14 h7 v7 h-7 z"/>
+                  <path d="M70,5 h25 v25 h-25 z M75,10 v15 h15 v-15 z M79,14 h7 v7 h-7 z"/>
+                  <path d="M5,70 h25 v25 h-25 z M10,75 v15 h15 v-15 z M14,79 h7 v7 h-7 z"/>
+                  <!-- Dynamic Data Modules -->
+                  <g id="qr-dynamic-cells">
+                    <rect x="36" y="8" width="6" height="6"/><rect x="48" y="8" width="6" height="6"/><rect x="58" y="14" width="6" height="6"/>
+                    <rect x="36" y="20" width="12" height="6"/><rect x="54" y="24" width="6" height="6"/><rect x="10" y="38" width="6" height="6"/>
+                    <rect x="22" y="38" width="12" height="6"/><rect x="42" y="36" width="6" height="12"/><rect x="54" y="38" width="12" height="6"/>
+                    <rect x="74" y="38" width="6" height="6"/><rect x="86" y="42" width="6" height="12"/><rect x="8" y="52" width="12" height="6"/>
+                    <rect x="28" y="54" width="6" height="6"/><rect x="48" y="54" width="6" height="6"/><rect x="64" y="52" width="12" height="6"/>
+                    <rect x="38" y="68" width="6" height="12"/><rect x="50" y="72" width="12" height="6"/><rect x="70" y="70" width="6" height="6"/>
+                    <rect x="82" y="74" width="10" height="6"/><rect x="48" y="86" width="14" height="6"/><rect x="70" y="84" width="6" height="10"/>
+                    <rect x="84" y="86" width="8" height="8"/>
+                  </g>
+                </svg>
+                <span class="text-[10px] font-mono font-bold tracking-wider mt-1.5 text-royal-primary">SCAN CHECK-IN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toast Salin -->
+          <div class="text-center mt-4">
+            <div id="copy-toast" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-royal-primary text-white text-xs font-semibold mb-3 shadow">
+              <i class="fa-solid fa-check"></i>
+              <span>Detail E-Pass berhasil disalin ke clipboard!</span>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi E-Pass -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl mx-auto mt-3">
+            <button type="button" onclick="copyEPass()" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-royal-lavender hover:bg-royal-soft text-royal-deep font-heading font-bold text-sm px-5 py-3.5 rounded-xl border border-royal-lilac/60 transition-all">
+              <i class="fa-regular fa-copy"></i>
+              <span>Salin Detail E-Pass</span>
+            </button>
+            <a href="#ucapan-wall" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-royal-primary hover:bg-purple-800 text-white font-heading font-bold text-sm px-5 py-3.5 rounded-xl shadow transition-all">
+              <i class="fa-solid fa-heart text-royal-goldBright"></i>
+              <span>Lihat Ucapan Anda di Dinding</span>
+            </a>
+          </div>
+
+          <div class="text-center mt-5">
+            <button type="button" onclick="resetGuestbookForm()" class="text-xs text-slate-500 hover:text-royal-primary underline">
+              Registrasikan tamu undangan lainnya
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. DINDING UCAPAN & DOA (LIVE GUESTBOOK WALL) ==================== -->
+  <section id="ucapan-wall" class="py-20 lg:py-28 bg-royal-mist">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Filter -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-block px-4 py-1 rounded-full bg-royal-lavender border border-royal-lilac/50 text-royal-primary font-bold text-xs uppercase tracking-widest mb-3">Guestbook Wall</span>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-royal-deep">Dinding Ucapan & Doa</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">Untaian doa dan harapan hangat dari Purna Racana Al-Faraby, Delegasi Sahabat, serta Tamu Kehormatan.</p>
+        </div>
+
+        <!-- Filter Kategori Ucapan -->
+        <div class="flex flex-wrap gap-2" id="wish-filters">
+          <button onclick="filterWishes('all', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal-deep text-white transition-all">Semua (<span id="total-wishes-badge">4</span>)</button>
+          <button onclick="filterWishes('Purna Racana / Alumni', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all">Purna Al-Faraby</button>
+          <button onclick="filterWishes('Delegasi Racana / Kwartir', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all">Delegasi & Kwartir</button>
+          <button onclick="filterWishes('Pejabat Kampus / Pembina', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-purple-200 text-slate-700 hover:border-royal-primary transition-all">Pembina & Kampus</button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Ucapan Live -->
+      <div id="wishes-grid" class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <!-- Kartu Ucapan akan di-render oleh JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-royal-deep text-purple-200 pt-16 pb-10 border-t border-royal-lilac/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Identitas Panitia -->
+        <div class="md:col-span-6">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-white p-0.5 flex items-center justify-center ring-2 ring-royal-lilac/40 overflow-hidden shrink-0">
+              <img src="logo-wajib-satuan.webp" alt="Logo Wajib Satuan Racana Al-Faraby" onerror="this.onerror=null;this.src='https://placehold.co/100x100/3B0764/F59E0B?text=04091';" class="w-full h-full object-contain rounded-lg">
+            </div>
+            <div>
+              <span class="block font-serif font-bold text-white text-lg">Racana Al-Faraby 04091</span>
+              <span class="block text-xs text-royal-lilac">Universitas Darussalam (UNIDA) Gontor, Ponorogo</span>
+            </div>
+          </div>
+          <p class="text-sm text-purple-200/80 leading-relaxed max-w-md mb-4">
+            “Meniti Jalan Menapak Bumi Menggapai Ridho Lillah.” Terima kasih atas kehadiran dan doa restu Kakak-Kakak sekalian dalam menyemarakkan Dies Natalis Racana Al-Faraby.
+          </p>
+          <p class="text-xs text-royal-goldBright font-semibold">
+            <i class="fa-solid fa-location-dot mr-1.5"></i> Sanggar Bakti Racana Al-Faraby, Kampus Pusat UNIDA Gontor, Siman, Ponorogo
+          </p>
+        </div>
+
+        <!-- Narahubung Penerima Tamu (LO) -->
+        <div class="md:col-span-6">
+          <h4 class="font-heading font-bold text-white text-base mb-4">Liaison Officer (LO) & Penerima Tamu</h4>
+          <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
+            <div class="bg-white/5 border border-royal-lilac/20 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="block font-bold text-white">Kak Muhammad Farhan</span>
+                <span class="text-xs text-royal-lilac">LO Purna Racana & Pembina</span>
+              </div>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <i class="fa-brands fa-whatsapp"></i> Hubungi
+              </a>
+            </div>
+
+            <div class="bg-white/5 border border-royal-lilac/20 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="block font-bold text-white">Kak Nabila Zahra</span>
+                <span class="text-xs text-royal-lilac">LO Delegasi Racana & Kwartir</span>
+              </div>
+              <a href="https://wa.me/6289876543210" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
+                <i class="fa-brands fa-whatsapp"></i> Hubungi
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-purple-300/75 gap-4">
+        <p>&copy; 2026 Racana Al-Faraby 04091 — UNIDA Gontor Ponorogo. Satyaku Kudarmakan, Darmaku Kubaktikan.</p>
+        <p>Sistem Buku Tamu Digital & RSVP Dies Natalis</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 2. Countdown Timer Real-Time menuju 19 Desember 2026 19:30 WIB
+    const eventTargetDate = new Date('2026-12-19T19:30:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventTargetDate - now;
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      if (!elDays) return;
+
+      if (distance <= 0) {
+        elDays.textContent = '00';
+        elHours.textContent = '00';
+        elMinutes.textContent = '00';
+        elSeconds.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      elDays.textContent = String(days).padStart(2, '0');
+      elHours.textContent = String(hours).padStart(2, '0');
+      elMinutes.textContent = String(minutes).padStart(2, '0');
+      elSeconds.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Data Awal Dinding Ucapan & Doa (Racana Al-Faraby 04091 UNIDA Ponorogo)
+    const initialWishes = [
+      {
+        name: "Kak Dr. H. Ahmad Hidayatullah, M.A.",
+        origin: "Majelis Pembimbing Gugus Depan (Mabigus) UNIDA Gontor",
+        category: "Pejabat Kampus / Pembina",
+        status: "Hadir di Lokasi",
+        wish: "Barakallah fiikum atas terselenggaranya Dies Natalis Racana Al-Faraby 04091. Teruslah meniti jalan menapak bumi menggapai ridho Lillah, mencetak kader pemimpin umat yang berjiwa Satya dan Darma Pramuka.",
+        time: "Baru saja"
+      },
+      {
+        name: "Kak Fajar Maulana, S.H.I.",
+        origin: "Purna Racana Al-Faraby • Ketua Dewan Racana 2019",
+        category: "Purna Racana / Alumni",
+        status: "Hadir di Lokasi",
+        wish: "Selamat ulang tahun Racana Al-Faraby tercinta! Selalu bangga melihat adik-adik Dewan Racana 04091 menjaga marwah adat dan semangat pengabdian di Bumi Reyog Ponorogo. Sampai bertemu di Hall Utama!",
+        time: "18 menit lalu"
+      },
+      {
+        name: "Dewan Racana Putra & Putri",
+        origin: "Racana Universitas Brawijaya • Delegasi Sahabat",
+        category: "Delegasi Racana / Kwartir",
+        status: "Hadir (Perwakilan / Delegasi)",
+        wish: "Selamat Dies Natalis untuk saudara kami Racana Al-Faraby 04091 UNIDA Gontor! Semoga semakin jaya, istiqamah dalam pengabdian masyarakat, dan ukhuwah antar-Racana semakin erat. Salam Pramuka!",
+        time: "1 jam lalu"
+      },
+      {
+        name: "Kak Rina Kartikasari, M.Pd.",
+        origin: "Andalan Cabang Kwartir Cabang Ponorogo",
+        category: "Delegasi Racana / Kwartir",
+        status: "Hadir di Lokasi",
+        wish: "Apresiasi setinggi-tingginya untuk Racana Al-Faraby UNIDA Gontor yang senantiasa aktif bersinergi bersama Kwarcab Ponorogo. Sukses selalu untuk malam puncak Dies Natalis!",
+        time: "2 jam lalu"
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    // Render Kartu Ucapan ke Dinding Ucapan
+    function renderWishes() {
+      const grid = document.getElementById('wishes-grid');
+      const totalBadge = document.getElementById('total-wishes-badge');
+      const heroCount = document.getElementById('hero-wish-count');
+      
+      totalBadge.textContent = initialWishes.length;
+      if (heroCount) heroCount.textContent = initialWishes.length;
 
       const filtered = activeFilter === 'all'
         ? initialWishes
